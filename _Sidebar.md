@@ -4,6 +4,7 @@
 
 - [[HPC Client GUI Wiki|Home]]
 - [[Quick Start|Quick-Start]]
+- [[Downloads and Verification|Downloads-and-Verification]]
 - [[Compatibility and Support Matrix|Compatibility-and-Support-Matrix]]
 - [[Cluster Requirements|Cluster-Requirements]]
 - [[FAQ|FAQ]]
@@ -12,8 +13,10 @@
 
 - [[Installation on Windows|Installation-Windows]]
 - [[Installation on Linux|Installation-Linux]]
+- [[Installation on macOS|Installation-macOS]]
 - [[Installation from Source|Installation-From-Source]]
 - [[Upgrading and Uninstalling|Upgrading-and-Uninstalling]]
+- [[Where Files Are Stored|Where-Files-Are-Stored]]
 
 **Use**
 
@@ -25,8 +28,10 @@
 - [[Script Editor|Script-Editor]]
 - [[Terminal and Remote Commands|Terminal-and-Remote-Commands]]
 - [[X11 Forwarding|X11-Forwarding]]
+- [[Plugins|Plugins]]
 - [[Settings Reference|Settings-Reference]]
 - [[Interface Language and i18n|Interface-Language-and-i18n]]
+- [[GUI Feature Guide|GUI-Feature-Guide]]
 
 **Automation**
 
@@ -64,6 +69,7 @@
 
 - [[HPC Client GUI Wiki|Home-TR]]
 - [[Hızlı Başlangıç|Quick-Start-TR]]
+- [[İndirme ve Doğrulama|Downloads-and-Verification-TR]]
 - [[Uyumluluk ve Destek Matrisi|Compatibility-and-Support-Matrix-TR]]
 - [[Küme Gereksinimleri|Cluster-Requirements-TR]]
 - [[SSS|FAQ-TR]]
@@ -72,8 +78,10 @@
 
 - [[Windows Kurulumu|Installation-Windows-TR]]
 - [[Linux Kurulumu|Installation-Linux-TR]]
+- [[macOS Kurulumu|Installation-macOS-TR]]
 - [[Kaynaktan Kurulum|Installation-From-Source-TR]]
 - [[Yükseltme ve Kaldırma|Upgrading-and-Uninstalling-TR]]
+- [[Dosyaların Saklandığı Yerler|Where-Files-Are-Stored-TR]]
 
 **Kullanım**
 
@@ -85,8 +93,10 @@
 - [[Betik Düzenleyici|Script-Editor-TR]]
 - [[Terminal ve Uzak Komutlar|Terminal-and-Remote-Commands-TR]]
 - [[X11 Yönlendirme|X11-Forwarding-TR]]
+- [[Eklentiler|Plugins-TR]]
 - [[Ayarlar Referansı|Settings-Reference-TR]]
 - [[Arayüz Dili ve i18n|Interface-Language-and-i18n-TR]]
+- [[GUI Özellik Rehberi|GUI-Feature-Guide-TR]]
 
 **Otomasyon**
 

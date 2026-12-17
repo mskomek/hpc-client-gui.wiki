@@ -10,10 +10,11 @@ nedeni budur. Hiçbir test gerçek bir küme işlemi yapmaz.
 
 ```bash
 pip install -e .[test]
-PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest tests/ -q
+PYTHONPATH=src python -m pytest tests/ -q
 ```
 
-`QT_QPA_PLATFORM=offscreen`, Qt testlerinin ekran olmadan çalışmasını sağlar.
+GUI denetimleri wxPython uygulamasını kullanır. Yerel test sonucunu paketli
+platform kabulü olarak yorumlamadan önce sürüm iş akışını inceleyin.
 
 ## Yardımcı denetimler
 
@@ -28,20 +29,12 @@ PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest tests/ -q
 
 ## Sürekli tümleştirme
 
-`.github/workflows/ci.yml`, pull request'lerde ve `main` dalına yapılan
-push'larda çalışır. Her iş engelleyicidir.
+GitHub Actions CI kasıtlı olarak devre dışıdır. Önceki iş akışı
+`.github/workflows/` dışında, `docs/ci-disabled/ci.yml` konumunda korunur; bu
+nedenle normal push ve pull request işlemleri CI çalıştırmaz. Depo doğrulaması
+şimdilik yerel olarak yapılır; bkz. `docs/REMEDIATION_STATUS_2026-09-11.md`.
 
-| İş | Koşucu | Çalıştırdığı |
-|---|---|---|
-| `cli` | ubuntu | Derleme denetimi, i18n sapma kapısı, duman testi ve CLI test paketi |
-| `docs` | ubuntu | Metin bozulması kapısı ve wiki kaynak kapısı |
-| `ssh_sftp` | ubuntu | Oturum, aktarım ve aktarım kapısı paketleri |
-| `windows` | windows | Windows sınır testleri: güvenli indirme, sürüm tutarlılığı, başlangıç değişiklik günlüğü |
-| `gui` | ubuntu | Qt testleri dâhil tüm çevrimdışı paket, offscreen |
-
-`windows` işi bilinçli olarak korunur: yalnızca Windows'ta farklılaşan
-davranışı kapsar ve kaldırılması birincil hedef platformu test edilmemiş
-bırakır.
+Bu değişiklikten sonra hiçbir CI işinin başarılı olduğu iddia edilmez.
 
 ## Sürüm CI'ı
 
@@ -55,7 +48,7 @@ derler ve yüklemeden önce gerçek çıktılara karşı paketli duman testleri
 PYTHONPATH=src python scripts/check_i18n.py
 python scripts/check_branding.py
 python scripts/check_wiki.py
-PYTHONPATH=src QT_QPA_PLATFORM=offscreen python -m pytest tests/ -q
+PYTHONPATH=src python -m pytest tests/ -q
 ```
 
 ## Ayrıca bkz.

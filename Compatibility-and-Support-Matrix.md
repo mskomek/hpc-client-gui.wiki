@@ -2,65 +2,58 @@
 
 > Türkçe: [[Compatibility-and-Support-Matrix-TR]]
 
-Current version: **1.2.6** (`pyproject.toml`).
+Current release: **2.0.1**, published 2026-12-17.
 
-## Platforms and packaging
+## Platforms and packages
 
-| Platform | Format | Notes |
+| Platform | Release package | Notes |
 |---|---|---|
-| Windows 10 / 11 | Portable ZIP containing `hpc-client-gui.exe` | Python not required |
-| Linux x86_64 | AppImage | Runs without installation |
-| Linux x86_64 (Debian-based) | `.deb` | Installs system-wide |
-| Any supported platform | From source | Python 3.10+, `pip install -e .` |
+| Windows x64 | `hpc-client-gui_windows_onedir.zip` | Portable onedir package; Python is not required. |
+| macOS 13+ Apple Silicon | `hpc-client-gui_macos_arm64.dmg` | Unsigned and not notarized; follow the Gatekeeper steps. |
+| macOS 13+ Intel | `hpc-client-gui_macos_x86_64.dmg` | Unsigned and not notarized; follow the Gatekeeper steps. |
+| Linux x86_64 | `hpc-client-gui-2.0.1-x86_64.AppImage` | The only published Linux package; no ARM64 artifact. |
+| Source install | `pip install -e .` | Python 3.14.x and project dependencies required. |
 
-Flatpak is optional and not part of the standard release set, because its
-runtime and SDK are substantially larger. There is no ARM64 build.
+Linux `.deb` and Flatpak release packages are retired. See
+[[Downloads and Verification|Downloads-and-Verification]] for release checksums.
 
-Linux from-source use is documented for Ubuntu LTS, Fedora, and openSUSE on
-x86_64. Qt platform libraries are required (`libegl1` on Ubuntu/Debian, the
-distribution equivalent elsewhere).
+## Runtime and X11 components
 
-## Runtime requirements
-
-| Requirement | Portable / packaged | From source |
+| Component | Packaged app | Source install |
 |---|---|---|
-| Python 3.10+ | Not required | Required |
-| Qt runtime | Bundled | Provided by PySide6 |
-| Qt platform libraries | Bundled or system | System (`libegl1` class) |
-| `plink.exe` (PuTTY) | Optional, X11 only, Windows | Optional, X11 only |
-| VcXsrv | Optional, X11 only, Windows | Optional, X11 only |
-| System OpenSSH client | Not used for X11 on Windows | Required for X11 on Linux |
+| wxPython desktop runtime | Bundled | Installed from project dependencies (`wxPython>=4.3.1`). |
+| Python | Not required for release packages | Python 3.14.x. |
+| Windows X server | In 2.0.1, install VcXsrv separately; app starts it for X11 | Obtain VcXsrv separately through the Windows X11 setup flow. |
+| Windows X11 SSH helper | PuTTY `plink.exe` must be installed separately | PuTTY `plink.exe` must be installed separately. |
+| Linux X11 | System OpenSSH, local X11/XWayland session and `xauth` | Same. |
+| macOS X11 | XQuartz, `/opt/X11/bin/xauth`, `DISPLAY`, and system OpenSSH | Same. |
 
-## Cluster-side requirements
+## Cluster requirements
 
-The application is provider-neutral. It works where SSH access is available,
-Slurm commands exist (`sbatch`, `squeue`, `sacct`, …), and — only if you need
-remote graphical applications — X11 forwarding is permitted.
+The cluster must provide SSH access and the Slurm commands required by the
+features you use. X11 also requires server-side forwarding permission and
+`xauth`. Site policies, allocations, modules, and storage paths remain under
+the cluster administrator's control.
 
-If your site prints login banners or warnings that alter command output, Slurm
-output parsing may degrade. The application is written to fail softly and log
-the details rather than to guess.
+## Connection and forwarding
 
-## Connection and X11 support
+| Scenario | Behavior |
+|---|---|
+| SSH key authentication | Supported. |
+| Password authentication | Supported for regular connections. macOS X11 launch requires a key or agent. |
+| X11 on Windows | Requires separately installed PuTTY `plink.exe` and VcXsrv in 2.0.1. |
+| X11 on Linux | Uses system OpenSSH and the current local X11/XWayland session. |
+| X11 on macOS | Uses system OpenSSH and XQuartz. |
+| `accept-new` host-key policy | Prompts to trust and save, trust once, or cancel an unknown key; changed keys are rejected. |
+| `strict` host-key policy | Rejects unknown keys; changed keys are rejected. |
 
-| Scenario | Status | Notes |
-|---|---|---|
-| Key-based authentication | Supported | Main session path |
-| Password authentication | Supported | Can be stored protected in a profile |
-| X11 via plink + VcXsrv (Windows) | Recommended | Most reliable on Windows |
-| X11 via OpenSSH with a key | Supported | Uses `ssh -X/-Y` |
-| X11 via OpenSSH with a password | Limited | Hidden TTY prompts can block; plink preferred |
-| Host key policy `accept-new` | Supported | Unknown keys prompt to trust-and-save, trust once, or cancel |
-| Host key policy `strict` | Supported | Unknown keys rejected; changed keys always rejected |
+## Known limits
 
-Saved host keys are written to `~/.truba_slurm_gui/known_hosts`.
+- Slurm output parsing can vary with site-specific banners and command output.
+- X11 responsiveness depends on network latency and bandwidth.
+- X11 interactive-job behavior depends on the site's Slurm configuration; use
+  the site's documented procedure for interactive allocations.
 
-## Known limitations
-
-- The user experience is Windows-first.
-- Slurm output parsing varies with site customization.
-- X11 responsiveness depends heavily on network quality.
-
-See also [[Installation on Windows|Installation-Windows]],
-[[Installation on Linux|Installation-Linux]], and
-[[X11 Forwarding|X11-Forwarding]].
+See [[Installation on Windows|Installation-Windows]],
+[[Installation on Linux|Installation-Linux]], [[Installation on macOS|Installation-macOS]],
+and [[X11 Forwarding|X11-Forwarding]].

@@ -2,23 +2,21 @@
 
 > English: [[Installation-Linux]]
 
-Linux sürümleri **x86_64** hedefler ve AppImage ile `.deb` paketi olarak
-yayımlanır. Flatpak isteğe bağlıdır ve standart sürüm setinin parçası
-değildir. ARM64 derlemesi yoktur.
+Linux sürümleri **x86_64** hedefler ve yalnızca AppImage olarak yayımlanır.
+ARM64 derlemesi yoktur.
 
 ## Çıktı dosya adları
 
-1.2.6 sürümü için sürüm araçları şunları üretir:
+2.0.1 sürümü için sürüm araçları şunları üretir:
 
-- `hpc-client-gui-1.2.6-x86_64.AppImage`
-- `hpc-client-gui_1.2.6_amd64.deb`
+- `hpc-client-gui-2.0.1-x86_64.AppImage`
 
 Her dosya, eşleşen bir `.sha256` dosyasıyla birlikte yayımlanır.
 
 ## İndirmeyi doğrulayın
 
 ```bash
-sha256sum -c hpc-client-gui-1.2.6-x86_64.AppImage.sha256
+sha256sum -c hpc-client-gui-2.0.1-x86_64.AppImage.sha256
 ```
 
 Sağlama toplamı doğrulanmayan bir dosyayı kurmayın.
@@ -26,30 +24,24 @@ Sağlama toplamı doğrulanmayan bir dosyayı kurmayın.
 ## AppImage
 
 ```bash
-chmod +x hpc-client-gui-1.2.6-x86_64.AppImage
-./hpc-client-gui-1.2.6-x86_64.AppImage
+chmod +x hpc-client-gui-2.0.1-x86_64.AppImage
+./hpc-client-gui-2.0.1-x86_64.AppImage
 ```
 
-AppImage kurulum gerektirmeden çalışır.
+AppImage kurulum gerektirmeden çalışır. Yürüyüşte dosya
+`~/Applications/hpc-client-gui-2.0.1-x86_64.AppImage` konumundaydı ve `.sha256`
+dosyası yanındaydı. Ubuntu 24.04'te çalıştırmadan önce
+FUSE 2 çalışma zamanını `dpkg-query -W libfuse2t64` ile denetleyin. Eksikse
+`sudo apt install libfuse2t64` ile kurun. Başlatmadan önce AppImage'ı
+çalıştırılabilir yapın. GNOME oturum anahtarlığını açmanızı isterse **İptal**
+diyebilirsiniz; bu, anahtarlığı bu oturumda kilitli bırakır ve parola girmez ya da
+değiştirmez. Anahtar dosyasıyla bağlantı yine kurulabilir.
 
-## Debian paketi
-
-```bash
-sudo apt install ./hpc-client-gui_1.2.6_amd64.deb
-```
-
-## Qt platform kitaplıkları
-
-Uygulama bir Qt (PySide6) masaüstü programıdır ve Qt'nin başlangıçta yüklediği
-platform kitaplıklarına ihtiyaç duyar. Ubuntu ve Debian'da:
-
-```bash
-sudo apt install libegl1
-```
-
-Fedora ve openSUSE eşdeğer paketleri kendi adlarıyla sunar. Eksik bir platform
-kitaplığı genellikle `xcb` platform eklentisinden söz eden bir başlatma
-hatası olarak görünür — bkz. [[Sorun Giderme|Troubleshooting-TR]].
+Önceki `.deb` ve Flatpak kurulumları artık uygulama tarafından
+güncellenmez. AppImage'ı indirip elle geçiş yapın ve eski paketi dağıtımınızın
+paket yöneticisiyle kaldırın. Yazılabilir bir AppImage doğrulanmış güncellemeyi
+uygulama içinden kurabilir; bulunduğu dizin yazılamıyorsa yeni AppImage'ı elle
+indirin. Uygulama verileri `~/.truba_slurm_gui` dizininde kalır.
 
 ## Linux'ta X11 yönlendirme
 
@@ -68,3 +60,33 @@ kurulumlarla uyumluluk için korunmaktadır.
 ## Sonraki adımlar
 
 [[Hızlı Başlangıç|Quick-Start-TR]] · [[Kaynaktan kurulum|Installation-From-Source-TR]] · [[Yükseltme ve kaldırma|Upgrading-and-Uninstalling-TR]]
+
+## Ekran görüntüleriyle adımlar
+
+### Windows
+
+1. Sürümden Windows paketi indirildi
+   ![Sürümden Windows paketi indirildi](assets/windows/04-download-windows.png)
+
+2. PowerShell SHA-256 denetimi sürüm dosyasıyla eşleşiyor
+   ![PowerShell SHA-256 denetimi sürüm dosyasıyla eşleşiyor](assets/windows/06-checksum-evidence.png)
+
+### Ubuntu (Linux)
+
+1. Resmi GitHub en son sürüm sayfası
+   ![Resmi GitHub en son sürüm sayfası](assets/linux/100-release-latest-page.png)
+
+2. Ubuntu AppImage için genişletilmiş sürüm varlıkları
+   ![Ubuntu AppImage için genişletilmiş sürüm varlıkları](assets/linux/101-release-assets-list.png)
+
+3. Applications klasöründe AppImage ve sağlama toplamı bulunur
+   ![Applications klasöründe AppImage ve sağlama toplamı bulunur](assets/linux/120-applications-folder.png)
+
+4. AppImage Özellikleri Program olarak çalıştırılabilir seçeneğinin açık olduğunu gösterir
+   ![AppImage Özellikleri Program olarak çalıştırılabilir seçeneğinin açık olduğunu gösterir](assets/linux/119-appimage-properties-executable.png)
+
+5. chmod ve sağlama toplamı doğrulaması başarılı
+   ![chmod ve sağlama toplamı doğrulaması başarılı](assets/linux/123-checksum-verify-cli.png)
+
+6. Ubuntu FUSE paketi durumu
+   ![Ubuntu FUSE paketi durumu](assets/linux/124-libfuse-package-status.png)

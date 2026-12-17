@@ -2,68 +2,58 @@
 
 > English: [[Compatibility-and-Support-Matrix]]
 
-Geçerli sürüm: **1.2.6** (`pyproject.toml`).
+Geçerli sürüm: **2.0.1**, 17.12.2026 tarihinde yayımlandı.
 
-## Platformlar ve paketleme
+## Platformlar ve paketler
 
-| Platform | Biçim | Notlar |
+| Platform | Sürüm paketi | Notlar |
 |---|---|---|
-| Windows 10 / 11 | `hpc-client-gui.exe` içeren taşınabilir ZIP | Python gerekmez |
-| Linux x86_64 | AppImage | Kurulum olmadan çalışır |
-| Linux x86_64 (Debian tabanlı) | `.deb` | Sistem geneline kurulur |
-| Tüm desteklenen platformlar | Kaynaktan | Python 3.10+, `pip install -e .` |
+| Windows x64 | `hpc-client-gui_windows_onedir.zip` | Taşınabilir onedir paketi; Python gerekmez. |
+| macOS 13+ Apple Silicon | `hpc-client-gui_macos_arm64.dmg` | İmzasız ve notarize edilmemiştir; Gatekeeper adımlarını izleyin. |
+| macOS 13+ Intel | `hpc-client-gui_macos_x86_64.dmg` | İmzasız ve notarize edilmemiştir; Gatekeeper adımlarını izleyin. |
+| Linux x86_64 | `hpc-client-gui-2.0.1-x86_64.AppImage` | Yayımlanan tek Linux paketi; ARM64 dosyası yoktur. |
+| Kaynak kurulumu | `pip install -e .` | Python 3.14.x ve proje bağımlılıkları gerekir. |
 
-Flatpak isteğe bağlıdır ve standart sürüm setinin parçası değildir; çalışma
-zamanı ve SDK'sı belirgin biçimde daha büyüktür. ARM64 derlemesi yoktur.
+Linux `.deb` ve Flatpak sürüm paketleri kaldırılmıştır. Sürüm checksum'ları için
+[[İndirme ve Doğrulama|Downloads-and-Verification-TR]] sayfasına bakın.
 
-Linux'ta kaynaktan kullanım x86_64 üzerinde Ubuntu LTS, Fedora ve openSUSE için
-belgelenmiştir. Qt platform kitaplıkları gereklidir (Ubuntu/Debian'da
-`libegl1`, diğerlerinde dağıtımın karşılığı).
+## Çalışma zamanı ve X11 bileşenleri
 
-## Çalışma zamanı gereksinimleri
-
-| Gereksinim | Taşınabilir / paketli | Kaynaktan |
+| Bileşen | Paketli uygulama | Kaynak kurulumu |
 |---|---|---|
-| Python 3.10+ | Gerekmez | Gerekir |
-| Qt çalışma zamanı | Birlikte gelir | PySide6 sağlar |
-| Qt platform kitaplıkları | Birlikte gelir veya sistem | Sistem (`libegl1` sınıfı) |
-| `plink.exe` (PuTTY) | İsteğe bağlı, yalnızca X11, Windows | İsteğe bağlı, yalnızca X11 |
-| VcXsrv | İsteğe bağlı, yalnızca X11, Windows | İsteğe bağlı, yalnızca X11 |
-| Sistem OpenSSH istemcisi | Windows'ta X11 için kullanılmaz | Linux'ta X11 için gerekir |
+| wxPython masaüstü çalışma zamanı | Paketle gelir | Proje bağımlılıklarından kurulur (`wxPython>=4.3.1`). |
+| Python | Sürüm paketleri için gerekmez | Python 3.14.x. |
+| Windows X sunucusu | 2.0.1 için VcXsrv ayrı kurulur; X11 için uygulama başlatır | Windows X11 kurulum akışıyla ayrıca kurulur. |
+| Windows X11 SSH yardımcısı | PuTTY `plink.exe` ayrıca kurulmalıdır. | PuTTY `plink.exe` ayrıca kurulmalıdır. |
+| Linux X11 | Sistem OpenSSH, yerel X11/XWayland oturumu ve `xauth` | Aynısı. |
+| macOS X11 | XQuartz, `/opt/X11/bin/xauth`, `DISPLAY` ve sistem OpenSSH | Aynısı. |
 
-## Küme tarafı gereksinimleri
+## Küme gereksinimleri
 
-Uygulama sağlayıcıdan bağımsızdır. SSH erişimi olan, Slurm komutlarının
-bulunduğu (`sbatch`, `squeue`, `sacct`, …) ve — yalnızca uzak grafiksel
-uygulamalara ihtiyaç duyuyorsanız — X11 yönlendirmesine izin verilen her yerde
-çalışır.
+Küme SSH erişimi ve kullandığınız özelliklerin gerektirdiği Slurm komutlarını
+sağlamalıdır. X11 için sunucu tarafında yönlendirme izni ve `xauth` da gerekir.
+Site ilkeleri, tahsisler, modüller ve depolama yolları küme yöneticisinin
+denetimindedir.
 
-Siteniz komut çıktısını değiştiren oturum açma başlıkları veya uyarıları
-yazdırıyorsa, Slurm çıktısının ayrıştırılması bozulabilir. Uygulama tahmin
-yürütmek yerine yumuşak biçimde başarısız olmak ve ayrıntıyı günlüğe yazmak
-üzere yazılmıştır.
+## Bağlantı ve yönlendirme
 
-## Bağlantı ve X11 desteği
+| Senaryo | Davranış |
+|---|---|
+| SSH anahtar kimlik doğrulaması | Desteklenir. |
+| Parola kimlik doğrulaması | Normal bağlantılarda desteklenir. macOS X11 başlatma için anahtar veya agent gerekir. |
+| Windows X11 | Ayrı kurulan PuTTY `plink.exe` ve VcXsrv kullanır. |
+| Linux X11 | Sistem OpenSSH'sini ve geçerli yerel X11/XWayland oturumunu kullanır. |
+| macOS X11 | Sistem OpenSSH'sini ve XQuartz'u kullanır. |
+| `accept-new` ana makine anahtarı ilkesi | Bilinmeyen anahtar için güvenip kaydet, bir kereliğine güven veya iptal sorar; değişen anahtar reddedilir. |
+| `strict` ana makine anahtarı ilkesi | Bilinmeyen anahtarları reddeder; değişen anahtarlar da reddedilir. |
 
-| Senaryo | Durum | Notlar |
-|---|---|---|
-| Anahtar tabanlı kimlik doğrulama | Destekleniyor | Ana oturum yolu |
-| Parola ile kimlik doğrulama | Destekleniyor | Profilde korunarak saklanabilir |
-| plink + VcXsrv ile X11 (Windows) | Önerilen | Windows'ta en güvenilir yol |
-| Anahtarla OpenSSH üzerinden X11 | Destekleniyor | `ssh -X/-Y` kullanır |
-| Parolayla OpenSSH üzerinden X11 | Sınırlı | Gizli TTY istemleri kilitleyebilir; plink tercih edilir |
-| Ana bilgisayar anahtarı ilkesi `accept-new` | Destekleniyor | Bilinmeyen anahtarlar için güvenip kaydet, bir kerelik güven veya iptal sorulur |
-| Ana bilgisayar anahtarı ilkesi `strict` | Destekleniyor | Bilinmeyen anahtarlar reddedilir; değişen anahtarlar her zaman reddedilir |
+## Bilinen sınırlar
 
-Kaydedilen ana bilgisayar anahtarları `~/.truba_slurm_gui/known_hosts` dosyasına
-yazılır.
+- Slurm çıktısı, siteye özgü oturum başlıkları ve komut çıktısı nedeniyle değişebilir.
+- X11 yanıt süresi ağ gecikmesine ve bant genişliğine bağlıdır.
+- X11 etkileşimli iş davranışı sitenin Slurm yapılandırmasına bağlıdır; etkileşimli
+  tahsisler için sitenin belgelemiş olduğu yöntemi kullanın.
 
-## Bilinen sınırlamalar
-
-- Kullanıcı deneyimi öncelikli olarak Windows içindir.
-- Slurm çıktısının ayrıştırılması site özelleştirmesine göre değişir.
-- X11 yanıt süresi büyük ölçüde ağ kalitesine bağlıdır.
-
-Ayrıca bkz. [[Windows Kurulumu|Installation-Windows-TR]],
-[[Linux Kurulumu|Installation-Linux-TR]] ve
-[[X11 Yönlendirme|X11-Forwarding-TR]].
+Bkz. [[Windows Kurulumu|Installation-Windows-TR]],
+[[Linux Kurulumu|Installation-Linux-TR]], [[macOS Kurulumu|Installation-macOS-TR]]
+ve [[X11 Yönlendirme|X11-Forwarding-TR]].
